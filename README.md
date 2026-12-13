@@ -12,6 +12,16 @@ Across **440 human proteins**, a pLDDT cutoff of 70 retains an average of **58.1
 
 Each protein counts once per group. The shaded band is a pointwise 95% cluster bootstrap interval. A region annotation can cover a whole chain. Coverage describes the extent of the annotation. It cannot establish which individual residues are necessary for function.
 
+## How much surrounding sequence does a prediction need?
+
+I sent the original 440 sequences to [DR-BERT on Neurosnap](https://neurosnap.ai/how-to-use/DR-BERT). The export contained a score for every residue in 380 proteins. For the other 60, the scores stopped at residue 1,022. That unexpected gap led to a second question. What happens to a prediction for the same position when I change the sequence around it?
+
+[![The same 7,680 positions in 60 proteins. The percentage above 0.5 falls from 42.1% to 3.3% as input length grows.](comparison/context.svg)](comparison/README.md)
+
+For each of the 60 proteins, I held residues 448 to 575 fixed. At the two extreme input lengths, 2,985 positions changed classification. The mean score was higher with the shorter input in all 60 proteins. Window length, distance to the ends and flanking sequence all changed together. I would check the input boundaries before interpreting a local score as evidence for a biological difference.
+
+[Counts, controls and code](comparison/README.md) · [Website](https://hongruiliu.org/ai.html#disorder-scores) · [Nambiar et al. (2024)](https://doi.org/10.1016/j.str.2024.04.010) · [Neurosnap Inc. (2022)](https://neurosnap.ai/)
+
 ## The comparison that changed the interpretation
 
 The 27.5 percentage point gap looks large against the whole chain. What if the comparison also has to be disordered?

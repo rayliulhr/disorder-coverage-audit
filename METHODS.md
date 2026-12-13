@@ -54,3 +54,7 @@ The FUS check uses the pinned [atlas table](https://github.com/rayliulhr/fus-str
 ## Credits
 
 Public inputs accessed December 6, 2026. The tables here combine, filter and summarize records from [DisProt](https://www.disprot.org/), [MobiDB](https://mobidb.org/), [AlphaFold DB](https://alphafold.ebi.ac.uk/faq), [UniRef](https://www.uniprot.org/help/uniref) and the linked atlas based on PDB and SIFTS. Credit the original providers when reusing their data. DisProt and AlphaFold DB provide data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source references for each included protein are preserved in data/snapshot.json.
+
+## Sequence context follow-up
+
+The [DR-BERT comparison](comparison/README.md) uses the same locked inputs. It reports native coverage separately from overlapping windows, pairs identical positions across input lengths and compares two disorder predictions within confidence strata. Its derived tables and figure are subject to [Neurosnap's terms](https://neurosnap.ai/terms) separately from the code license.
